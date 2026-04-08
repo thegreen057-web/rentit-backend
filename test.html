@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<button onclick="register()">Register Test</button>
+<button onclick="login()">Login Test</button>
+<script>
+async function login() {
+  const res = await fetch("http://localhost:5000/api/login", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      email: "rahul@gmail.com",
+      password: "123456"
+    })
+  });
+
+  const data = await res.json();
+  alert(JSON.stringify(data));
+}
+</script>
+<script>
+    
+async function register() {
+  const res = await fetch("http://localhost:5000/api/register", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      name: "Rahul",
+      email: "rahul@gmail.com",
+      password: "123456",
+      role: "owner"
+    })
+  });
+
+  const data = await res.json();
+  console.log(data);
+  alert(JSON.stringify(data));
+}
+</script>
+
+</body>
+</html>
