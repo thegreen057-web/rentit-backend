@@ -1,0 +1,139 @@
+<div class="dashboard">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2>RentIt Owner</h2>
+
+    <ul>
+      <li routerLink="/owner/dashboard">
+        📊 Dashboard Overview
+      </li>
+
+      <li routerLink="/owner/my-properties">
+        🏠 My Properties
+      </li>
+
+      <li routerLink="/owner/add-property">
+        ➕ Add Property
+      </li>
+
+      <li (click)="openProfilePopup()">
+  👤 Profile
+</li>
+    </ul>
+  </aside>
+
+
+  <!-- Main Content -->
+  <div class="main">
+
+    <!-- Top Navbar -->
+    <header class="topbar">
+      <h1>Welcome, {{ user?.name }} 👋</h1>
+
+      <div class="right-section">
+        <div class="avatar">
+          {{ user?.name?.charAt(0) }}
+        </div>
+
+        <button class="login-btn" (click)="logout()">
+          Logout
+        </button>
+      </div>
+    </header>
+
+    <!-- Dashboard Cards -->
+    <div class="cards">
+      <div class="card" routerLink="/owner/my-properties">
+        <h3>🏠 My Properties</h3>
+        <p>Manage all your listed properties</p>
+      </div>
+
+     
+
+      <div class="card" routerLink="/owner/add-property">
+        <h3>➕ Add Property</h3>
+        <p>Create a new property listing</p>
+      </div>
+
+      <div class="card" (click)="openProfilePopup()">
+      <h3>👤 Profile</h3>
+      <p>View your account details</p>
+      </div>
+    
+
+       </div>
+  <div class="card overview-card">
+    <h3>📊 Dashboard Overview</h3>
+    <p>View summary of your activity</p>
+
+    <div class="stats-container">
+      <div class="stat-box properties-box">
+        <h2>{{ totalProperties }}</h2>
+        <p>Properties</p>
+      </div>
+
+      <div class="stat-box interested-box">
+        <h2>{{ totalInterested }}</h2>
+        <p>Interested Tenants</p>
+      </div>
+    </div>
+  </div>
+    </div>
+
+
+</div>
+<div *ngIf="showProfilePopup" class="popup-overlay">
+  <div class="popup">
+
+    <h2>Owner Profile</h2>
+
+    <p><strong>Name:</strong> {{profile.name}}</p>
+    <p><strong>Email:</strong> {{profile.email}}</p>
+    <p><strong>Phone:</strong> {{user?.phone}}</p>
+    <p><strong>Role:</strong> {{user?.role}}</p>
+
+    <button (click)="closePopup()">Close</button>
+
+  </div> 
+  
+
+
+
+
+
+<!-- <div class="cards">
+  
+  <div class="card" routerLink="/owner/my-properties">
+    <h3>🏠 My Properties</h3>
+    <p>Manage all your listed properties</p>
+  </div>
+  <div class="card" routerLink="/owner/add-property">
+    <h3>➕ Add Property</h3>
+    <p>Create a new property listing</p>
+  </div>
+
+  <div class="card" (click)="openProfilePopup()">
+    <h3>👤 Profile</h3>
+    <p>View your account details</p>
+  </div>
+  
+  <div class="card overview-card">
+    <h3>📊 Dashboard Overview</h3>
+    <p>View summary of your activity</p>
+
+    <div class="stats-container">
+      <div class="stat-box properties-box">
+        <h2>{{ totalProperties }}</h2>
+        <p>Properties</p>
+      </div>
+
+      <div class="stat-box interested-box">
+        <h2>{{ totalInterested }}</h2>
+        <p>Interested Tenants</p>
+      </div>
+    </div>
+  </div>
+
+</div> -->
+</div>

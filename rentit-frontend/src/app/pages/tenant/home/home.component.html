@@ -1,0 +1,89 @@
+<div class="home-page">
+  <h2>Available Properties</h2>
+
+  <!-- <div *ngFor="let property of properties" class="property-card">
+    <h3>{{ property.title }}</h3>
+
+    <!-- If owner is populated as object -->
+    <!-- <p>Owner: {{ property.owner?.name }}</p>
+
+    <!-- IMPORTANT: pass owner._id -->
+    <!-- <button (click)="openRequestModal(property.owner?.id, property._id)">
+      Send Request
+    </button>
+  </div> --> 
+  <div *ngFor="let property of properties" class="property-card">
+  <h3>{{ property.title }}</h3>
+
+  <p>Owner: {{ property.owner?.name }}</p>
+
+  <!-- Send Request -->
+  <button (click)="openRequestModal(property.owner?._id, property._id)">
+    Send Request
+  </button>
+  
+<p>OWNER DEBUG: {{ property.owner | json }}</p> 
+  
+
+ <!-- // NEW: Send Message -->
+  <!-- <button (click)="sendMessageToOwner(property.owner)">
+    Send Message
+  </button> -->
+  <button (click)="sendMessageToOwner(property.owner)">
+  Send Message
+</button>
+   <!-- <button (click)="openRequestModal(property.owner._id, property._id)"> 
+  Send Message
+</button> -->
+
+
+
+ 
+
+
+  <!-- Modal -->
+  <div class="modal" *ngIf="showRequestModal">
+    <div class="modal-content">
+      <h3>Send Request</h3>
+
+      <textarea
+        [(ngModel)]="message"
+        placeholder="Enter your message">
+      </textarea>
+
+      <input
+        type="date"
+        [(ngModel)]="moveInDate" />
+
+      <select [(ngModel)]="duration">
+        <option value="">Select duration</option>
+        <option value="3 months">3 months</option>
+        <option value="6 months">6 months</option>
+        <option value="12 months">12 months</option>
+      </select>
+
+      <input
+        type="number"
+        [(ngModel)]="occupants"
+        min="1"
+        placeholder="Number of occupants" />
+
+      <input
+        type="tel"
+        [(ngModel)]="contactPhone"
+        placeholder="Contact phone number" />
+
+      <input
+        type="text"
+        [(ngModel)]="employmentStatus"
+        placeholder="Employment status (e.g. Employed)" />
+
+      <input
+        type="number"
+        [(ngModel)]="monthlyIncome"
+        placeholder="Monthly income (optional)" />
+
+      <button (click)="submitRequest()">Send Request</button>
+      <button (click)="closeModal()">Cancel</button>
+    </div>
+  </div>

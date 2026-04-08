@@ -1,0 +1,5 @@
+.request-card{border:1px solid #ddd;padding:12px;margin:8px 0;border-radius:6px}
+.badge-pending{background:#FFD54F;color:#333;padding:4px 8px;border-radius:12px}
+.badge-approved{background:#66BB6A;color:white;padding:4px 8px;border-radius:12px}
+.badge-rejected{background:#EF5350;color:white;padding:4px 8px;border-radius:12px}
+.modal-actions button{margin-right:8px}

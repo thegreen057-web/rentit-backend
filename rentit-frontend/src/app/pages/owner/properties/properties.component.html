@@ -1,0 +1,83 @@
+<div class="property-form-container">
+  <h2>Add Property</h2>
+  
+  <form (ngSubmit)="createProperty()" class="property-form">
+
+    <!-- Title -->
+    <div class="form-group">
+      <label for="title">Property Title</label>
+      <input id="title" [(ngModel)]="title" name="title" placeholder="Enter property title" required>
+    </div>
+
+    <!-- Location -->
+    <div class="form-group">
+      <label for="location">Location</label>
+      <input id="location" [(ngModel)]="location" name="location" placeholder="Enter city or neighborhood" required>
+    </div>
+
+    <!-- Rent -->
+    <div class="form-group">
+      <label for="rent">Rent (per month)</label>
+      <input id="rent" [(ngModel)]="rent" name="rent" type="number" placeholder="Enter rent amount" required>
+    </div>
+
+    <!-- Description -->
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea id="description" [(ngModel)]="description" name="description" placeholder="Provide a detailed description" rows="4" required></textarea>
+    </div>
+
+    <!-- Bedrooms & Bathrooms -->
+    <div class="form-row">
+      <div class="form-group">
+        <label for="bedrooms">Bedrooms</label>
+        <input id="bedrooms" [(ngModel)]="bedrooms" name="bedrooms" type="number" placeholder="0" required>
+      </div>
+      <div class="form-group">
+        <label for="bathrooms">Bathrooms</label>
+        <input id="bathrooms" [(ngModel)]="bathrooms" name="bathrooms" type="number" placeholder="0" required>
+      </div>
+    </div>
+
+    <!-- Image Upload -->
+    <div class="form-group">
+      <label for="images">Upload Property Images</label>
+      <input id="images" type="file" multiple (change)="onImageSelect($event)">
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" class="btn-submit">Create Property</button>
+
+  </form>
+</div>
+
+
+
+
+
+<!-- <h2>Add Property</h2>
+
+<div style="margin-bottom:20px">
+
+  <input [(ngModel)]="title" placeholder="Title">
+
+  <input [(ngModel)]="location" placeholder="Location">
+
+  <input [(ngModel)]="rent" type="number" placeholder="Rent">
+
+  <input [(ngModel)]="description" placeholder="Description">
+
+  <input [(ngModel)]="bedrooms" type="number" placeholder="Bedrooms">
+
+  <input [(ngModel)]="bathrooms" type="number" placeholder="Bathrooms">
+ <label>Upload Property Images</label>
+<input type="file" multiple (change)="onImageSelect($event)">
+
+
+  
+
+  <button (click)="createProperty()">Create Property</button>
+
+</div>
+
+ -->

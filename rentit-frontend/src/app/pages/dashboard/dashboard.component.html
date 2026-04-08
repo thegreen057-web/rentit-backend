@@ -1,0 +1,383 @@
+<!-- <div class="dashboard">
+
+  
+  <aside class="sidebar">
+    <h2 class="logo">🏠 RentIt</h2>
+
+    <ul>
+      <li routerLink="/tenant-dashboard">
+        <mat-icon>dashboard</mat-icon> Dashboard
+      </li>
+
+      <li routerLink="/landing">
+        <mat-icon>apartment</mat-icon>
+        Browse Flats
+      </li>
+        <li (click)="openPropertyPopup()">
+          <mat-icon>favorite</mat-icon>
+          My Interests      
+        </li>
+
+      <li routerLink="/messages">
+        <mat-icon>chat</mat-icon>
+        Messages
+      </li>
+
+      <li (click)="openProfile()">
+         <mat-icon>person</mat-icon>
+        Profile
+      </li>
+    </ul>
+  </aside>
+
+
+  
+  <div class="main">
+
+   
+    <header class="topbar">
+      <h1>Welcome, {{ user?.name }} 👋</h1>
+
+      <div class="right-section">
+        <div class="avatar">
+          {{ user?.name?.charAt(0) }}
+        </div>
+
+        <button mat-raised-button color="warn" (click)="logout()">
+          Logout
+        </button>
+      </div>
+    </header>
+
+    
+    <div class="cards">
+
+        <a routerLink="/landing">
+        <div class="card">
+          <mat-icon>apartment</mat-icon>
+          <p>Browse Flats</p>
+        </div>
+      </a>
+      
+      <div class="card" routerLink="/messages">
+        <mat-icon>chat</mat-icon>
+        <p>Messages</p>
+      </div>
+
+     <div class="card" (click)="openProfile()">
+      <mat-icon>person</mat-icon>
+      <p>View Profile</p>
+     </div>
+     
+      <div class="card property-card" (click)="openPropertyPopup()">
+  <h2>My Interested Properties</h2>
+  <p>Click to view</p>
+</div>
+    </div>
+    <div class="overview">
+
+  <div class="overview-card">
+
+    <h3>📊 Dashboard Overview</h3>
+
+    <div class="stats-container">
+
+      <div class="stat-box interests-box">
+        <mat-icon>favorite</mat-icon>
+        <div>
+          <h2>{{ interestedProperties.length }}</h2>
+          <p>Interested Properties</p>
+        </div>
+      </div>
+
+      <div class="stat-box offers-box">
+        <mat-icon>local_offer</mat-icon>
+        <div>
+          <h2>{{ totalOffers }}</h2>
+          <p>Offers Sent</p>
+        </div>
+      </div>
+
+      <div class="stat-box accepted-box">
+        <mat-icon>check_circle</mat-icon>
+        <div>
+          <h2>{{ acceptedOffers }}</h2>
+          <p>Accepted Offers</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+
+  </div>
+  
+  <div *ngIf="showProfilePopup" class="popup-overlay">
+  <div class="popup">
+
+    <h2>Tenant Profile</h2>
+
+    <p><strong>Name:</strong> {{user?.name}}</p>
+    <p><strong>Email:</strong> {{user?.email}}</p>
+    <p><strong>Role:</strong> {{user?.role}}</p>
+    <p><strong>Phone:</strong> {{user?.phone}}</p>
+
+    <button mat-raised-button color="primary" (click)="closeProfile()">
+      Close
+    </button>
+
+  </div>
+  
+</div>
+
+
+
+<div class="popup-overlay" *ngIf="showPropertyPopup">
+
+  <div class="popup-box">
+
+    <button class="close-btn" (click)="closePropertyPopup()">✖</button>
+
+    <h2>My Interested Properties</h2>
+
+    <div *ngFor="let property of interestedProperties" class="popup-property">
+
+      <h3>{{property.title}}</h3>
+      <p>{{property.location}}</p>
+      <p>Rent: ₹{{property.rent}}</p>
+      <input type="number" [(ngModel)]="property.offerPrice" placeholder="Enter offer price">
+
+      <button (click)="sendOffer(property)">Send Offer</button>
+
+     <p><b>Offer Price:</b> ₹{{property.offerPrice}}</p>
+<p><b>Status:</b> {{property.status || 'Pending'}}</p>
+    </div>
+    
+  </div>
+
+</div> -->
+<div class="dashboard">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2 class="logo">🏠 RentIt</h2>
+
+    <ul>
+      <li routerLink="/tenant-dashboard">
+        <mat-icon>dashboard</mat-icon>
+        Dashboard
+      </li>
+
+      <li routerLink="/landing">
+        <mat-icon>apartment</mat-icon>
+        Browse Flats
+      </li>
+
+      <li (click)="openPropertyPopup()">
+        <mat-icon>favorite</mat-icon>
+        My Interests
+      </li>
+
+     
+
+      <li (click)="openProfile()">
+        <mat-icon>person</mat-icon>
+        Profile
+      </li>
+    </ul>
+  </aside>
+
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+
+    <!-- Topbar -->
+    <header class="topbar">
+
+      <h1>Welcome, {{ user?.name }} 👋</h1>
+
+      <div class="right-section">
+        <div class="avatar">
+          {{ user?.name?.charAt(0) }}
+        </div>
+
+        <button mat-raised-button color="warn" (click)="logout()">
+          Logout
+        </button>
+      </div>
+
+    </header>
+
+
+    <!-- DASHBOARD OVERVIEW -->
+    <div class="overview-card">
+
+      <h3>📊 Dashboard Overview</h3>
+
+      <div class="stats-container">
+
+        <div class="stat-box">
+          <mat-icon>home_work</mat-icon>
+
+          <div>
+            <h2>{{ interestedProperties.length }}</h2>
+            <p>Interested Properties</p>
+          </div>
+        </div>
+
+
+        <div class="stat-box">
+          <mat-icon>local_offer</mat-icon>
+
+          <div>
+            <h2>{{ totalOffers }}</h2>
+            <p>Offers Sent</p>
+          </div>
+        </div>
+
+
+        <div class="stat-box">
+          <mat-icon>check_circle</mat-icon>
+
+          <div>
+            <h2>{{ acceptedOffers }}</h2>
+            <p>Accepted Offers</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- QUICK ACTIONS -->
+    <h3 class="section-title">Quick Actions</h3>
+
+    <div class="cards">
+
+      <div class="card" routerLink="/landing">
+        <mat-icon>apartment</mat-icon>
+        <p>Browse Flats</p>
+      </div>
+
+
+        
+
+      <div class="card" (click)="openProfile()">
+        <mat-icon>person</mat-icon>
+        <p>View Profile</p>
+      </div>
+
+
+      <div class="card" (click)="openPropertyPopup()">
+       <mat-icon>home_work</mat-icon>
+        <p>My Interests</p>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- PROFILE POPUP -->
+  <div *ngIf="showProfilePopup" class="popup-overlay">
+
+    <div class="popup">
+
+      <h2>Tenant Profile</h2>
+
+      <p><strong>Name:</strong> {{user?.name}}</p>
+      <p><strong>Email:</strong> {{user?.email}}</p>
+      <p><strong>Role:</strong> {{user?.role}}</p>
+      <p><strong>Phone:</strong> {{user?.phone}}</p>
+
+      <button mat-raised-button color="primary" (click)="closeProfile()">
+        Close
+      </button>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- INTERESTED PROPERTIES POPUP -->
+  <div class="popup-overlay" *ngIf="showPropertyPopup">
+
+    <div class="popup-box">
+
+      <button class="close-btn" (click)="closePropertyPopup()"></button>
+     <mat-icon class="close-icon" (click)="closePropertyPopup()">
+        close
+      </mat-icon>
+      <h2>My Interested Properties</h2>
+      
+
+      <div *ngFor="let property of interestedProperties" class="popup-property">
+        <!-- <div class="property-img">
+
+<img [src]="property.images?.[0]" alt="property">
+
+</div> -->
+        <div class="property-img" *ngIf="property.images && property.images.length">
+
+<img
+[src]="property.images[property.currentImageIndex || 0]"
+alt="property"
+/>
+
+<button class="prev-btn" (click)="prevImage(property)">‹</button>
+<button class="next-btn" (click)="nextImage(property)">›</button>
+
+<div class="img-count">
+{{ (property.currentImageIndex || 0) + 1 }} / {{ property.images.length }}
+</div>
+
+        <h3>{{property.title}}</h3>
+
+        <p>{{property.location}}</p>
+
+        <p>Rent: ₹{{property.rent}}</p>
+
+        <!-- <input 
+        type="number"
+        [(ngModel)]="property.offerPrice"
+        placeholder="Enter offer price">
+
+        <button (click)="sendOffer(property)">
+          Send Offer
+        </button>
+
+        <p>
+          <b>Offer Price:</b> ₹{{property.offerPrice}}
+        </p> -->
+        <div class="offer-box">
+
+<input
+type="number"
+placeholder="Enter your offer"
+[(ngModel)]="property.offerPrice"
+>
+
+<button (click)="sendOffer(property)">
+Send Offer
+</button>
+
+</div>
+
+        <p>
+          <b>Status:</b> {{property.status || 'Pending'}}
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+  </div>
+
+</div>

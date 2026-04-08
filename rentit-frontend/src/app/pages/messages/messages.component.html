@@ -1,0 +1,19 @@
+<!-- <div class="messages-page">
+  <h2>Messages</h2>
+
+  <div *ngIf="messages.length === 0">No messages yet.</div>
+
+  <div *ngFor="let m of messages" class="message-item">
+    <div><strong>{{ m.sender?.name || m.sender }} → {{ m.receiver?.name || m.receiver }}</strong></div>
+    <div>{{ m.text }}</div>
+    <div class="time">{{ m.createdAt | date:'short' }}</div>
+  </div>
+
+  <div class="composer">
+    <input [(ngModel)]="selectedRecipient" placeholder="Recipient userId" />
+    <input [(ngModel)]="text" placeholder="Type a message" />
+    <button (click)="sendMessage()">Send</button>
+  </div>
+</div> -->
+<!-- <app-send-message></app-send-message> -->
+<app-send-message [ownerId]="selectedRecipient"></app-send-message>

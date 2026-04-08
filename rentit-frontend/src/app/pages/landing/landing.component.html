@@ -1,0 +1,211 @@
+<!-- Top Bar -->
+<header class="top-bar">
+  <div class="logo">RentIt</div>
+
+  <nav>
+    <a (click)="scrollToHome()">Home</a>
+    <a (click)="openAbout()">About</a>
+    <a (click)="scrollToContact()">Contact</a>
+    
+    <button class="login-btn" (click)="goToLogin()">Login</button>
+  </nav>
+</header>
+<section class="filters-bar" *ngIf="!selectedProperty">
+  <select [(ngModel)]="filterBhk" (change)="applyFilters()">
+    <option value="">BHK Type</option>
+    <option value="1">1 BHK</option>
+    <option value="2">2 BHK</option>
+    <option value="3">3 BHK</option>
+  </select>
+
+  <select [(ngModel)]="filterPrice" (change)="applyFilters()">
+    <option value="">₹0 - ₹30K</option>
+    <option value="0-10000">₹0 - ₹10K</option>
+    <option value="10000-20000">₹10K - ₹20K</option>
+    <option value="20000-30000">₹20K - ₹30K</option>
+  </select>
+
+  <select [(ngModel)]="filterFurnishing" (change)="applyFilters()">
+    <option value="">Furnishing</option>
+    <option value="Unfurnished">Unfurnished</option>
+    <option value="Semi-furnished">Semi-furnished</option>
+    <option value="Fully-furnished">Fully-furnished</option>
+  </select>
+
+
+</section>
+
+<!-- Hero Section -->
+<section class="hero" *ngIf="!selectedProperty">
+  <h1>Find Your Perfect Home</h1>
+  <input type="text" placeholder="Search by city..." [(ngModel)]="searchCity" (input)="filterByCity()">
+</section>
+
+<section class="property-grid" *ngIf="!selectedProperty">
+  <div class="property-card" *ngFor="let property of filteredProperties" (click)="checkLogin(property)">
+    <!-- <div class="card-image">
+      <img [src]="property.images?.[0] || 'https://via.placeholder.com/400'" /> 
+      <span class="image-count">{{property.images?.length || 1}}/{{property.images?.length || 1}}</span>
+    </div>-->
+
+<div class="card-image">
+
+  <img
+    [src]="property.images?.[property.currentImageIndex] || 'https://picsum.photos/400'"
+  />
+
+  <!-- Image Counter -->
+  <span class="image-count">
+    {{property.currentImageIndex + 1}}/{{property.images?.length || 1}}
+  </span>
+
+  <!-- Left Arrow -->
+  <button class="arrow left"
+          (click)="prevImage(property); $event.stopPropagation()">
+    ‹
+  </button>
+
+  <!-- Right Arrow -->
+  <button class="arrow right"
+          (click)="nextImage(property); $event.stopPropagation()">
+    ›
+  </button>
+
+</div>
+
+
+
+    <div class="card-body">
+      <!-- <h3>{{ property.bhk }} BHK {{ property.propertyType }} in {{ property.city }}</h3>
+      <p>{{ property.address }}</p>
+      <div class="price-area-furnishing">
+        <span>₹ {{ property.price }}</span>
+        <span>{{ property.area }} sq.ft</span>
+        <span>{{ property.furnishing }}</span> -->
+        <h3>{{ property.title }}</h3>
+<p>{{ property.location }}</p>
+
+<div class="price-area-furnishing">
+  <span>₹ {{ property.rent }}</span>
+</div>
+
+<p>Owner: {{ property.owner?.name }}</p>
+
+
+      <!-- </div> -->
+      <div class="amenities">
+        <span *ngFor="let amenity of property.amenities">{{ amenity }} • </span>
+      </div>
+       <button class="contact-btn"
+          (click)="handleContact(property); $event.stopPropagation()">
+    Contact
+  </button>
+    </div>
+  </div>
+</section>
+
+
+<!-- Property Details Section -->
+<section class="details-container" *ngIf="selectedProperty">
+  <button class="back-btn" (click)="backToListing()">← Back to Listings</button>
+
+  <div class="image-gallery">
+
+  <!-- <img
+    [src]="selectedProperty.images?.[selectedProperty.currentImageIndex]"
+  /> -->
+  <img
+  [src]="selectedProperty.images?.[selectedProperty.currentImageIndex]"
+  class="property-image"
+/>
+  <span class="image-count">
+    {{selectedProperty.currentImageIndex + 1}}/{{selectedProperty.images?.length}}
+  </span>
+
+  <button class="arrow left"
+          (click)="prevImage(selectedProperty)">
+    ‹
+  </button>
+
+  <button class="arrow right"
+          (click)="nextImage(selectedProperty)">
+    ›
+  </button>
+
+</div>
+  <div class="info-section">
+    <h2>{{ selectedProperty.title }}</h2>
+    <p class="price">₹ {{ selectedProperty.rent }}/month</p>
+    <p class="location">📍 {{ selectedProperty.location }}</p>
+    <p class="description">{{ selectedProperty.description }}</p>
+    <p class="features">🛏 {{ selectedProperty.bedrooms }} | 🚿 {{ selectedProperty.bathrooms }} </p>
+
+    <div class="owner-info">
+      <h4>Owner Details</h4>
+      <p>Name: {{ selectedProperty.owner?.name }}</p>
+      <p>Email: {{ selectedProperty.owner?.email }}</p>
+      <p>Phone: {{ selectedProperty.owner?.phone }}</p>
+    </div>
+    <div class="interest-section">
+  <button class="interested-btn" (click)="markInterested(selectedProperty)">
+    ❤️ I'm Interested
+  </button>
+</div>
+  </div>
+</section>
+
+<!-- Footer -->
+<section class="contact-section">
+
+  <h2>Contact Us</h2>
+
+  <p>Have questions or need help finding the right property?</p>
+
+  <div class="contact-box">
+    <p>📧 Email: support&#64;rentit.com</p>
+    <p>📞 Phone: +91 9876543210</p>
+    <p>📍 Address: Gujarat, India</p>
+
+  </div>
+
+</section>
+
+<!-- ABOUT POPUP -->
+<div class="popup-overlay"
+     *ngIf="showAboutPopup"
+     (click)="closeAbout()">
+
+  <div class="about-popup"
+       (click)="$event.stopPropagation()">
+
+    <button class="close-btn"
+            (click)="closeAbout()">✖</button>
+
+    <h2>About RentIt</h2>
+
+    <p>
+      RentIt is a modern rental platform designed to make
+      finding and listing properties simple, fast, and transparent.
+    </p>
+
+    <p>
+      Tenants can explore verified properties, view property details,
+      and directly contact owners without unnecessary middlemen.
+    </p>
+
+    <p>
+      Property owners can list their homes, manage tenant interest,
+      and track property activity from a single dashboard.
+    </p>
+
+    <p class="highlight">
+      Our goal is to simplify renting and create a seamless
+      experience for both tenants and property owners.
+    </p>
+
+  </div>
+
+</div>
+<footer class="footer">
+  <p>&copy; 2026 RentIt. All rights reserved.</p>
+</footer>

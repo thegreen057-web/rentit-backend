@@ -1,0 +1,39 @@
+<!-- src/app/pages/tenant/send-message/send-message.component.html -->
+
+<div class="message-card">
+  <h2>Send Message to Owner</h2>
+
+  <form (ngSubmit)="sendMessage()" #messageForm="ngForm">
+
+    <div class="textarea-wrapper">
+      <textarea
+  name="message"
+  [(ngModel)]="messageText"
+  (ngModelChange)="onTextChange()"
+  required
+  maxlength="1000"
+  #msg="ngModel"
+  placeholder="Introduce yourself politely..."></textarea>
+    
+      <div class="char-counter">
+        {{ messageText.length }}/1000
+      </div>
+    </div>
+
+    <div class="error" *ngIf="msg.invalid && msg.touched">
+      Message is required.
+    </div>
+    <!-- <button (click)="sendMessageToOwner(property)">
+  Send Message
+</button> -->
+
+    <button type="submit" [disabled]="msg.invalid || isSending">
+      {{ isSending ? 'Sending...' : 'Send Message' }}
+    </button>
+
+    <div class="draft" *ngIf="draftSaved">
+      Draft saved automatically.
+    </div>
+
+  </form>
+</div>

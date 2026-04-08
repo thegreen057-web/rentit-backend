@@ -1,0 +1,85 @@
+<!-- <form (ngSubmit)="submitRequest()">
+
+  <textarea [(ngModel)]="request.message"
+            name="message"
+            placeholder="Introduce yourself..."
+            required>
+  </textarea>
+
+  <input type="date"
+         [(ngModel)]="request.moveInDate"
+         name="moveInDate"
+         required>
+
+  <select [(ngModel)]="request.rentalDuration"
+          name="rentalDuration"
+          required>
+    <option value="">Select Duration</option>
+    <option value="6 Months">6 Months</option>
+    <option value="1 Year">1 Year</option>
+    <option value="2 Years">2 Years</option>
+  </select>
+
+  <input type="number"
+         [(ngModel)]="request.numberOfOccupants"
+         name="numberOfOccupants"
+         placeholder="Number of Occupants"
+         required>
+
+  <input type="text"
+         [(ngModel)]="request.contactPhone"
+         name="contactPhone"
+         placeholder="Contact Phone"
+         required>
+
+  <input type="text"
+         [(ngModel)]="request.employmentStatus"
+         name="employmentStatus"
+         placeholder="Employment Status">
+
+  <input type="number"
+         [(ngModel)]="request.monthlyIncome"
+         name="monthlyIncome"
+         placeholder="Monthly Income">
+
+  <button type="submit">Send Request</button>
+
+</form> -->
+<div class="request-form">
+  <h3>Send Rental Request</h3>
+
+  <textarea
+    placeholder="Introduce yourself..."
+    [(ngModel)]="request.message"
+    required>
+  </textarea>
+
+  <input type="date" [(ngModel)]="request.moveInDate" required>
+
+  <select [(ngModel)]="request.rentalDuration" required>
+    <option value="">Select Duration</option>
+    <option value="6 months">6 Months</option>
+    <option value="1 year">1 Year</option>
+    <option value="2 years">2 Years</option>
+  </select>
+
+  <input type="number"
+         placeholder="Number of Occupants"
+         [(ngModel)]="request.numberOfOccupants"
+         required>
+
+  <input type="text"
+         placeholder="Contact Phone"
+         [(ngModel)]="request.contactPhone"
+         required>
+
+  <input type="text"
+         placeholder="Employment Status"
+         [(ngModel)]="request.employmentStatus">
+
+  <input type="number"
+         placeholder="Monthly Income"
+         [(ngModel)]="request.monthlyIncome">
+
+  <button (click)="submitRequest()">Send Request</button>
+</div>

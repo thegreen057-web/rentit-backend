@@ -1,0 +1,36 @@
+<h2>Welcome {{ user?.name }}</h2>
+
+<div *ngFor="let request of requests" class="request-card">
+  <p><strong>Tenant:</strong> {{ request.tenant?.name || request.tenant }}</p>
+  <p><strong>Email:</strong> {{ request.tenant?.email }}</p>
+  <p><strong>Property:</strong> {{ request.property?.title || request.property }}</p>
+  <p><strong>Message:</strong> {{ request.message }}</p>
+  <p><strong>Move-in:</strong> {{ request.moveInDate ? (request.moveInDate | date:'mediumDate') : '—' }}</p>
+  <p><strong>Duration:</strong> {{ request.rentalDuration }}</p>
+  <p><strong>Occupants:</strong> {{ request.numberOfOccupants }}</p>
+  <p><strong>Phone:</strong> {{ request.contactPhone }}</p>
+  <p><strong>Employment:</strong> {{ request.employmentStatus || 'Not provided' }}</p>
+  <p><strong>Income:</strong> {{ request.monthlyIncome ? ('$' + request.monthlyIncome) : 'Not provided' }}</p>
+
+  <p>
+    <strong>Status:</strong>
+    <span [ngClass]="{
+      'badge-pending': request.status === 'pending',
+      'badge-approved': request.status === 'accepted',
+      'badge-rejected': request.status === 'rejected'
+    }">{{ request.status }}</span>
+  </p>
+
+  <button
+    *ngIf="request.status === 'pending'"
+    (click)="updateStatus(request._id, 'accepted')">
+    Accept
+  </button>
+
+  <button
+    *ngIf="request.status === 'pending'"
+    (click)="updateStatus(request._id, 'rejected')">
+    Reject
+  </button>
+
+</div>

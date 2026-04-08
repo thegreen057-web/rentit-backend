@@ -1,0 +1,35 @@
+<div *ngFor="let req of requests" class="request-card">
+
+  <h3>{{ req.tenant.name }}</h3>
+  <p>Email: {{ req.tenant.email }}</p>
+  <p>Property: {{ req.property.title }}</p>
+
+  <p><strong>Message:</strong> {{ req.message }}</p>
+  <p>Move-in: {{ req.moveInDate | date }}</p>
+  <p>Duration: {{ req.rentalDuration }}</p>
+  <p>Occupants: {{ req.numberOfOccupants }}</p>
+  <p>Phone: {{ req.contactPhone }}</p>
+  <p>Employment: {{ req.employmentStatus }}</p>
+  <p>Income: ₹{{ req.monthlyIncome }}</p>
+
+  <p>Status: 
+    <span [ngClass]="{
+      'pending': req.status === 'pending',
+      'accepted': req.status === 'accepted',
+      'rejected': req.status === 'rejected'
+    }">
+      {{ req.status }}
+    </span>
+  </p>
+
+  <button *ngIf="req.status === 'pending'"
+          (click)="updateStatus(req._id, 'accepted')">
+    Accept
+  </button>
+
+  <button *ngIf="req.status === 'pending'"
+          (click)="updateStatus(req._id, 'rejected')">
+    Reject
+  </button>
+
+</div>

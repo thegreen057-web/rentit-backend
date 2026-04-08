@@ -1,0 +1,97 @@
+<div class="properties-container">
+  <h2>My Properties</h2>
+
+  <div *ngIf="properties.length === 0" class="no-properties">
+    <p>No properties added yet.</p>
+  </div>
+
+  <div class="properties-grid">
+    <div *ngFor="let property of properties" class="property-card">
+      <!-- <div class="property-image" *ngIf="property.images && property.images.length">
+        <img [src]="property.images[0]" alt="{{property.title}}">
+      </div> -->
+      <div class="property-image" *ngIf="property.images && property.images.length">
+  <img [src]="property.images[property.currentImage || 0]" alt="{{property.title}}">
+  
+  <div *ngIf="property.images.length > 1" class="carousel-controls">
+    <button (click)="prevImage(property)">&#10094;</button>
+    <span>{{(property.currentImage || 0) + 1}} / {{ property.images.length }}</span>
+    <button (click)="nextImage(property)">&#10095;</button>
+  </div>
+</div>
+
+      <div class="property-content">
+        <h3>{{ property.title }}</h3>
+        <p class="location-rent">{{ property.location }} - ₹{{ property.rent }} / month</p>
+        <p class="description">{{ property.description }}</p>
+        <p class="details">
+          🛏 {{ property.bedrooms }} | 🛁 {{ property.bathrooms }}
+        </p>
+        <p class="owner">Owner: {{ property.owner.name }}</p>
+        <p class="interested-count" (click)="viewInterested(property)">
+    ❤️ {{ property.interestedTenants?.length || 0 }} Interested
+  </p>
+
+        <div class="card-buttons">
+          <button class="edit-btn" (click)="editProperty(property)">✏️ Edit</button>
+          <button class="delete-btn" *ngIf="property._id" (click)="deleteProperty(property._id)">🗑 Delete</button>
+        </div>
+     
+      </div>
+    </div>
+  </div>
+  <div class="properties-header">
+  <h2>My Properties</h2>
+  <button class="add-property-btn" (click)="goToAddProperty()">➕ Add Property</button>
+</div>
+<div class="popup-overlay" *ngIf="showTenantsPopup">
+
+  <div class="popup-box">
+
+    <h2>Interested Tenants</h2>
+
+    <div *ngFor="let tenant of selectedProperty?.interestedTenants">
+
+      <p><b>Name:</b> {{tenant.name}}</p>
+      <p><b>Phone:</b> {{tenant.phone}}</p>
+      <p><b>Offer Price:</b> ₹{{tenant.offerPrice}}</p>
+      <p><b>Status:</b> {{tenant.status || 'Pending'}}</p>
+
+      <button>Approve</button>
+      <button>Reject</button>
+
+      <hr>
+
+    </div>
+
+    <button (click)="showTenantsPopup=false">Close</button>
+
+  </div>
+
+</div>
+<div class="popup-overlay" *ngIf="showTenantsPopup">
+
+  <div class="popup-box">
+
+    <h2>Interested Tenants</h2>
+
+    <div *ngFor="let tenant of selectedProperty?.interestedTenants">
+
+      <p><b>Name:</b> {{tenant.name}}</p>
+      <p><b>Phone:</b> {{tenant.phone}}</p>
+      <p><b>Offer Price:</b> ₹{{tenant.offerPrice}}</p>
+      <p><b>Status:</b> {{tenant.status || 'Pending'}}</p>
+
+      <button (click)="updateStatus(tenant,'Accepted')">Approve</button>
+      <button (click)="updateStatus(tenant,'Rejected')">Reject</button>
+
+      <hr>
+
+    </div>
+
+    <button (click)="showTenantsPopup=false">Close</button>
+
+  </div>
+
+</div>
+</div>

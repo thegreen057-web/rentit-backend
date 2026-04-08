@@ -1,0 +1,10 @@
+<h2>Messages</h2>
+
+<div *ngIf="messages.length === 0">
+  No messages found.
+</div>
+
+<div *ngFor="let msg of messages">
+  <p>From: {{ msg.senderName }}</p>
+  <p>{{ msg.content }}</p>
+</div>

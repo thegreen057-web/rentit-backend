@@ -1,0 +1,10 @@
+<h2>Requests</h2>
+
+<div *ngIf="requests.length === 0">
+  No requests found.
+</div>
+
+<div *ngFor="let request of requests">
+  <p>From: {{ request.tenantName }}</p>
+  <p>Message: {{ request.message }}</p>
+</div>

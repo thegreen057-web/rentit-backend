@@ -1,0 +1,25 @@
+<div class="requests-page">
+  <h2>Requests</h2>
+
+  <div *ngIf="requests.length === 0">No requests found.</div>
+
+  <div *ngFor="let r of requests" class="request-card">
+      <div><strong>Property:</strong> {{ r.property?.title || r.property }}</div>
+      <div *ngIf="user?.role === 'owner'"><strong>From:</strong> {{ r.tenant?.name || r.tenant }} ({{ r.tenant?.email }})</div>
+      <div><strong>Message:</strong> {{ r.message || '—' }}</div>
+      <div><strong>Move-in Date:</strong> {{ r.moveInDate ? (r.moveInDate | date:'mediumDate') : '—' }}</div>
+      <div><strong>Duration:</strong> {{ r.duration || '—' }}</div>
+      <div><strong>Occupants:</strong> {{ r.occupants || '—' }}</div>
+      <div>
+        <strong>Status:</strong>
+        <span [ngStyle]="{ 'color': (r.status === 'pending' ? '#b57f00' : (r.status === 'approved' ? 'green' : 'red')) }">
+          {{ r.status | titlecase }}
+        </span>
+      </div>
+
+      <div *ngIf="user?.role === 'owner'" style="margin-top:8px">
+        <button (click)="updateStatus(r.id, 'approved')">Accept</button>
+        <button (click)="updateStatus(r.id, 'rejected')">Reject</button>
+      </div>
+  </div>
+</div>
